@@ -1,3 +1,22 @@
+# Build instructions for ESP8266-HomeKit-Demo
+
+## Prerequisites
+- [ESP8266-HomeKit](https://github.com/HomeACcessoryKid/ESP8266-HomeKit)  
+
+## Build Instructions
+
+### Compiling
+
+1. Goto the ESP8266-HomeKit-Demo directory
+```bash
+cd ESP8266-HomeKit-Demo
+./gen-misc.sh  
+```
+Use all the defaults or experiment with alternatives...  
+This will create (after several minutes) the files:
+* ../bin/eagle.flash.bin  
+* ../bin/eagle.irom0text.bin
+
 In case you use the smallest flash-chip, ESP8266-HomeKit will need more space than originally foreseen in ESP8266_RTOS_SDK 1.5.0 which was to start irom at 0x20000. To address this it is needed to change the `ESP8266_RTOS_SDK/ld/eagle.app.v6.ld` file:
 
 ```diff
@@ -17,3 +36,18 @@ diff ESP8266/source/ESP8266_RTOS_SDK-master-v1.5.0/Makefile Makefile
 ---
 > 	@echo "eagle.irom0text.bin---->0x14000"
 ```
+### Flashing:
+
+```bash
+../../esptool/esptool.py --baud 230400 -p /dev/cu.usbserial-AH12345H write_flash 0x00000 ../bin/eagle.flash.bin 0x14000 ../bin/eagle.irom0text.bin
+```
+
+### Usage:
+
+- The code writes clients keys to sector 0x13000
+- After boot, if the device is not yet paired, an srp-key is calculated in about 25 seconds
+- After that the server starts and mulicastdns starts to advertize
+- The default pincode is `031-45-154`
+
+
+
