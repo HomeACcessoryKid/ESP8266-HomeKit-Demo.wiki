@@ -10,14 +10,14 @@
 1. Goto the ESP8266-HomeKit-Demo directory
 ```bash
 cd ESP8266-HomeKit-Demo
-./gen-misc.sh  
+./gen_misc.sh  
 ```
 Use all the defaults or experiment with alternatives...  
 This will create (after several minutes) the files:
 * ../bin/eagle.flash.bin  
 * ../bin/eagle.irom0text.bin
 
-In case you use the smallest flash-chip, ESP8266-HomeKit will need more space than originally foreseen in ESP8266_RTOS_SDK 1.5.0 which was to start irom at 0x20000. To address this it is needed to change the `ESP8266_RTOS_SDK/ld/eagle.app.v6.ld` file:
+In case you use the smallest flash-chip, and/or if you answer all the questions by default, ESP8266-HomeKit will need more space than originally foreseen in ESP8266_RTOS_SDK 1.5.0 which was to start irom at 0x20000. To address this it is needed to change the `ESP8266_RTOS_SDK/ld/eagle.app.v6.ld` file:
 
 ```diff
 diff ld/eagle.app.v6.ld.0 ld/eagle.app.v6.ld
@@ -44,10 +44,9 @@ diff ESP8266/source/ESP8266_RTOS_SDK-master-v1.5.0/Makefile Makefile
 
 ### Usage:
 
-- The code writes clients keys to sector 0x13000
 - After boot, if the device is not yet paired, an srp-key is calculated in about 25 seconds
 - After that the server starts and mulicastdns starts to advertize
 - The default pincode is `031-45-154`
-
-
-
+- The code writes clients keys to sector 0x13000
+- After you unpair from the original device, the keys will be destroyed and you can pair again.
+- if something went wrong, go to the foundation, and change the `signature` string to something else and you can start from scratch
