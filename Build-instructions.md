@@ -5,6 +5,9 @@
 
 ## Build Instructions
 
+### Setting your WiFi
+If you did not set up your WiFi, do so by uncommenting the first block of code in the user_init routine and filling the SSID and password. After, do not forget to to comment it out again and remove your password. Its bad for flash to write it each time and you would not want to upload your password to GitHub by accident.
+
 ### Compiling
 
 1. Goto the ESP8266-HomeKit-Demo directory
