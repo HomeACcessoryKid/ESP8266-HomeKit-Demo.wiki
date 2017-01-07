@@ -10,15 +10,19 @@ If you did not set up your WiFi, do so by uncommenting the first block of code i
 
 ### Compiling
 
-1. Goto the ESP8266-HomeKit-Demo directory
+- Goto the ESP8266-HomeKit-Demo directory
 ```bash
-cd ESP8266-HomeKit-Demo
-./gen_misc.sh  
+ESP8266_RTOS_SDK$ cd ESP8266-HomeKit-Demo
+```
+- Goto the Demo directory
+```bash
+ESP8266-HomeKit-Demo$ cd Demo
+ESP8266-HomeKit-Demo$ ./gen_misc.sh  
 ```
 Use all the defaults or experiment with alternatives...  
 This will create (after several minutes) the files:
-* ../bin/eagle.flash.bin  
-* ../bin/eagle.irom0text.bin
+* ../../bin/eagle.flash.bin  
+* ../../bin/eagle.irom0text.bin
 
 In case you use the smallest flash-chip, and/or if you answer all the questions by default, ESP8266-HomeKit will need more space than originally foreseen in ESP8266_RTOS_SDK 1.5.0 which was to start irom at 0x20000. To address this it is needed to change the `ESP8266_RTOS_SDK/ld/eagle.app.v6.ld` file:
 
@@ -42,7 +46,7 @@ diff ESP8266/source/ESP8266_RTOS_SDK-master-v1.5.0/Makefile Makefile
 ### Flashing:
 
 ```bash
-../../esptool/esptool.py --baud 230400 -p /dev/cu.usbserial-AH12345H write_flash 0x00000 ../bin/eagle.flash.bin 0x14000 ../bin/eagle.irom0text.bin
+../../../esptool/esptool.py --baud 230400 -p /dev/yourUSBid write_flash 0x00000 ../../bin/eagle.flash.bin 0x14000 ../../bin/eagle.irom0text.bin
 ```
 
 ### Usage:
@@ -53,3 +57,8 @@ diff ESP8266/source/ESP8266_RTOS_SDK-master-v1.5.0/Makefile Makefile
 - The code writes clients keys to sector 0x13000
 - After you unpair from the original device, the keys will be destroyed and you can pair again.
 - if something went wrong, go to the foundation, and change the `signature` string to something else and you can start from scratch
+
+### More Fun:
+
+Copy the Demo directory side by side and change whatever you want.  
+Expect others to upload their examples to this repository. And if you like yours, share it with us.
